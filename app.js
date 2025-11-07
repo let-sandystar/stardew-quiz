@@ -33,5 +33,6 @@ menuBtns.forEach(button => {
         const choice = button.innerText.includes("5") ? 5:
             button.innerText.includes("10") ? 10:
             students.length;
+            console.log("button was clicked", choice); // visar antalet studenter på sista knappen, 5 på 5 och 10 på 10 👍
     });
 });
