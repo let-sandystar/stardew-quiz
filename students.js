@@ -1,4 +1,3 @@
-//Variabler 
 const students = [
 	{ id: 1, name: "Agda Apelsin", image: "https://randomuser.me/api/portraits/women/1.jpg" },
 	{ id: 2, name: "Bert Banan", image: "https://randomuser.me/api/portraits/men/2.jpg" },
