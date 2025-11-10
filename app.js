@@ -3,15 +3,16 @@ const menu = document.querySelector("#menu");
 const menuBtns = menu.querySelectorAll("button");
 const gameSection = document.querySelector("#game-card");
 const result = document.querySelector("#result-section");
-const gameBtns = document.querySelectorAll("#game-card button"); //flyttade ut den hit för insåg att jag behöver den på fler ställen
+const gameBtns = document.querySelectorAll("#game-card button");
 const img = document.querySelector(".card-img-top");
 
+//variabler för poängräkning samt avstämning för menyval
 let currentRound = [];
 let currentIndex = 0;
 let score = 0; 
 
 
-//Fisher-yates shufflare mer random än mathrandom men fett klurig
+//Fisher-yates shufflare jag lånat av Johan
 const shuffleArray = (array) => {
     for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor( Math.random() * (i + 1) );
@@ -42,20 +43,19 @@ i kortet. Svarsalternativ
 DOM manipulation */
 
 const showCard = (student) => {
-    /* const img = document.querySelector(".card-img-top"); */
-
     const others = students.filter(s => s.id !== student.id);//alla studenter förutom den rätta
-    const randomStudents = shuffleArray(others).slice(0,3);//plockar ut tre av de felaktiga studenterna
+    const randomStudents = shuffleArray(others).slice(0,3);//shufflar random studenter & plockar ut tre felaktiga
     const options = shuffleArray([...randomStudents.map(s => s.name), student.name]); //array med slumpade namn och rätt namn
 
-    img.src = student.image;
+    img.src = student.image; //lägger till valda studenten i bild
 
     gameBtns.forEach((btn, i) => {
         btn.textContent = options[i]; 
         btn.onclick = () => handleGuess(options[i], student.name);
-    });
+    }); //tar alternativet av tre slumpade namn och ett rätt samt skickar klicket till en annan funktion
 };
 
+//funktion för att sålla svaren
 const handleGuess = (guess, correct) => {
     //lägger till poäng ifall man gissar på rätt student
     if (guess === correct){
@@ -64,7 +64,6 @@ const handleGuess = (guess, correct) => {
     //plussar på indexet så vi kan räkna ner antalet studenter efter menyvalet
     currentIndex ++;
     
-
     //visar på knapparna om svaret var rätt eller fel genom att ändra klasserna
     gameBtns.forEach(btn => {
         if(btn.textContent === correct){
@@ -76,6 +75,7 @@ const handleGuess = (guess, correct) => {
 
     //timout så man hinner se färgerna
     setTimeout(() => {
+        //om spelet fortfarande är igång
         if (currentIndex < currentRound.length) {
         showCard(currentRound[currentIndex]);
         gameBtns.forEach(btn => {
