@@ -3,6 +3,7 @@ const menu = document.querySelector("#menu");
 const menuBtns = menu.querySelectorAll("button");
 const gameSection = document.querySelector("#game-card");
 const result = document.querySelector("#result-section");
+const gameBtns = document.querySelectorAll("#game-card button"); //flyttade ut den hit för insåg att jag behöver den på fler ställen
 
 let currentRound = [];
 let currentIndex = 0;
@@ -30,7 +31,7 @@ const startGame = (amount) => {
     console.log(shuffledStudents);
     
     currentRound = shuffledStudents.slice(0,amount); //plockar ut antalet valda studenter av de som shufflats
-    currentIndex = 0; 
+    currentIndex = 0; //visar vilket index av spelantalet vi är på vilket är nollställt från början
     score = 0; //nollar poängräknaren
 
     showCard(currentRound[currentIndex]);
@@ -42,16 +43,15 @@ DOM manipulation */
 
 const showCard = (student) => {
     const img = document.querySelector(".card-img-top");
-    const gameBtns = document.querySelectorAll("#game-card button");
 
-    const others = students.filter(s => s.id !== students.id); 
-    const randomStudents = shuffleArray(others).slice(0,3);
-    const options = shuffleArray([...randomStudents.map(s => s.name), student.name]);
+    const others = students.filter(s => s.id !== student.id);//alla studenter förutom den rätta
+    const randomStudents = shuffleArray(others).slice(0,3);//plockar ut tre av de felaktiga studenterna
+    const options = shuffleArray([...randomStudents.map(s => s.name), student.name]); //array med slumpade namn och rätt namn
 
     img.src = student.image;
 
     gameBtns.forEach((btn, i) => {
-        btn.textContent = options[i];
+        btn.textContent = options[i]; 
         btn.onclick = () => handleGuess(options[i], student.name);
     });
 };
@@ -68,6 +68,17 @@ const handleGuess = (guess, correct) => {
     } else {
         showResult(); 
     }
+
+    //visar på knapparna om svaret var rätt eller fel genom att ändra klasserna
+    gameBtns.forEach(btn => {
+        if(btn.textContent === correct){
+            btn.classList.remove("btn-outline-dark");
+            btn.classList.add("btn-success")
+        } else if(btn.textContent === guess){
+            btn.classList.remove("btn-outline-dark");
+            btn.classList.add("btn-danger");
+        }
+    });
 };
 
 // uppdatera resultatssektionen
