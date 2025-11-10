@@ -56,22 +56,19 @@ const showCard = (student) => {
 };
 
 const handleGuess = (guess, correct) => {
+    //lägger till poäng ifall man gissar på rätt student
     if (guess === correct){
         score ++;
     }
-
+    //plussar på indexet så vi kan räkna ner antalet studenter efter menyvalet
     currentIndex ++;
     
 
     //visar på knapparna om svaret var rätt eller fel genom att ändra klasserna
     gameBtns.forEach(btn => {
         if(btn.textContent === correct){
-            /* btn.classList.remove("btn-outline-dark");
-            btn.classList.add("btn-success"); */
             btn.classList.toggle("btn-success");
         } else if(btn.textContent === guess){
-            /* btn.classList.remove("btn-outline-dark");
-            btn.classList.add("btn-danger"); */
             btn.classList.toggle("btn-danger");
         }
     });
@@ -99,7 +96,6 @@ const showResult = () => {
 
 /* eventlyssnare för menyvalen
 påkalla startfunktionen och få in mängden studenter */
-
 menuBtns.forEach(button => {
     button.addEventListener("click", () => {
         //lyssnar på varje knapp, ternary-operatörer ist för if-satser knappvalet körs ifall texten och numret stämmer
