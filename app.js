@@ -4,6 +4,7 @@ const menuBtns = menu.querySelectorAll("button");
 const gameSection = document.querySelector("#game-card");
 const result = document.querySelector("#result-section");
 const gameBtns = document.querySelectorAll("#game-card button"); //flyttade ut den hit för insåg att jag behöver den på fler ställen
+const img = document.querySelector(".card-img-top");
 
 let currentRound = [];
 let currentIndex = 0;
@@ -41,7 +42,7 @@ i kortet. Svarsalternativ
 DOM manipulation */
 
 const showCard = (student) => {
-    const img = document.querySelector(".card-img-top");
+    /* const img = document.querySelector(".card-img-top"); */
 
     const others = students.filter(s => s.id !== student.id);//alla studenter förutom den rätta
     const randomStudents = shuffleArray(others).slice(0,3);//plockar ut tre av de felaktiga studenterna
@@ -91,7 +92,30 @@ const handleGuess = (guess, correct) => {
 const showResult = () => {
     result.innerHTML = 
     `<h3 class = "text-center">Result:<h3>
-    <p class = "text-center">You knew ${score} out of ${currentRound.length} students<p>`; //visar antalet rätt av möjliga
+    <p class = "text-center">You knew ${score} out of ${currentRound.length} students<p>
+    <p class="text-center lead">Do you want to play again?</p>
+    <button class="btn btn-outline-dark w-100">Restart</button>`; //visar antalet rätt av möjliga
+
+    //restart-knapp som kallar på en funktion
+    document.querySelector("#result-section button").addEventListener("click", () => {
+       resetGame(); 
+    });
+};
+
+//funktion för att nollställa alla element
+const resetGame = () => {
+    result.innerHTML = "";
+    img.src = "";
+    gameBtns.forEach(btn => {
+    btn.textContent = "name";
+    btn.className = "btn btn-outline-dark w-100";
+    });
+
+
+    //Nollställer poängen och rundan
+    let currentRound = [];
+    let currentIndex = 0;
+    let score = 0; 
 }
 
 /* eventlyssnare för menyvalen
