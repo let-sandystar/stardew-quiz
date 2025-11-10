@@ -28,7 +28,6 @@ Spara gissning */
 const startGame = (amount) => {
     const shuffledStudents = [...students];
     shuffleArray(shuffledStudents);
-    console.log(shuffledStudents);
     
     currentRound = shuffledStudents.slice(0,amount); //plockar ut antalet valda studenter av de som shufflats
     currentIndex = 0; //visar vilket index av spelantalet vi är på vilket är nollställt från början
@@ -63,22 +62,32 @@ const handleGuess = (guess, correct) => {
 
     currentIndex ++;
     
-    if (currentIndex < currentRound.length) {
-        showCard(currentRound[currentIndex]);
-    } else {
-        showResult(); 
-    }
 
     //visar på knapparna om svaret var rätt eller fel genom att ändra klasserna
     gameBtns.forEach(btn => {
         if(btn.textContent === correct){
-            btn.classList.remove("btn-outline-dark");
-            btn.classList.add("btn-success")
+            /* btn.classList.remove("btn-outline-dark");
+            btn.classList.add("btn-success"); */
+            btn.classList.toggle("btn-success");
         } else if(btn.textContent === guess){
-            btn.classList.remove("btn-outline-dark");
-            btn.classList.add("btn-danger");
+            /* btn.classList.remove("btn-outline-dark");
+            btn.classList.add("btn-danger"); */
+            btn.classList.toggle("btn-danger");
         }
     });
+
+    //timout så man hinner se färgerna
+    setTimeout(() => {
+        if (currentIndex < currentRound.length) {
+        showCard(currentRound[currentIndex]);
+        gameBtns.forEach(btn => {
+            btn.classList.remove("btn-danger");
+            btn.classList.remove("btn-success");
+        });
+        } else {
+        showResult(); 
+        }
+    },1500)
 };
 
 // uppdatera resultatssektionen
