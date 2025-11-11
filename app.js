@@ -92,6 +92,8 @@ const handleGuess = (guess, correct) => {
 
 // uppdatera resultatssektionen
 const showResult = () => {
+    result.classList.remove("d-none");
+    result.classList.add("d-block");
     result.innerHTML = 
     `<h3 class = "text-center">Result:<h3>
     <p class = "text-center">You knew ${score} out of ${currentRound.length} students<p>
@@ -111,6 +113,8 @@ const resetGame = () => {
     gameBtns.forEach(btn => {
     btn.textContent = "name";
     btn.className = "btn btn-secondary w-100";
+    gameSection.classList.remove("d-block");
+    gameSection.classList.add("d-none");
     });
 
 
