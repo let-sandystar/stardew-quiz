@@ -115,6 +115,7 @@ const resetGame = () => {
     btn.className = "btn btn-secondary w-100";
     gameSection.classList.remove("d-block");
     gameSection.classList.add("d-none");
+    menu.classList.remove("d-none");
     });
 
 
@@ -134,5 +135,6 @@ menuBtns.forEach(button => {
             students.length;
             console.log("which button was clicked:", button.textContent, choice); // visar antalet studenter på sista knappen, 5 på 5 och 10 på 10 👍
             startGame(choice);
+            menu.classList.add("d-none");
     });
 });
