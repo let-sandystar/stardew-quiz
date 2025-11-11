@@ -52,6 +52,7 @@ const showCard = (student) => {
     gameSection.classList.add("d-block");
 
     gameBtns.forEach((btn, i) => {
+        btn.disabled = false;
         btn.textContent = options[i]; 
         btn.onclick = () => handleGuess(options[i], student.name);
     }); //tar alternativet av tre slumpade namn och ett rätt samt skickar klicket till en annan funktion
@@ -70,8 +71,12 @@ const handleGuess = (guess, correct) => {
     gameBtns.forEach(btn => {
         if(btn.textContent === correct){
             btn.classList.toggle("btn-success");
+            btn.disabled = true;
         } else if(btn.textContent === guess){
             btn.classList.toggle("btn-danger");
+            btn.disabled = true;
+        } else {
+            btn.disabled = true;
         }
     });
 
