@@ -48,6 +48,8 @@ const showCard = (student) => {
     const options = shuffleArray([...randomStudents.map(s => s.name), student.name]); //array med slumpade namn och rätt namn
 
     img.src = student.image; //lägger till valda studenten i bild
+    gameSection.classList.remove("d-none");
+    gameSection.classList.add("d-block");
 
     gameBtns.forEach((btn, i) => {
         btn.textContent = options[i]; 
@@ -108,7 +110,7 @@ const resetGame = () => {
     img.src = "";
     gameBtns.forEach(btn => {
     btn.textContent = "name";
-    btn.className = "btn btn-outline-dark w-100";
+    btn.className = "btn btn-secondary w-100";
     });
 
 
