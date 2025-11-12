@@ -5,6 +5,7 @@ const gameSection = document.querySelector("#game-card");
 const result = document.querySelector("#result-section");
 const gameBtns = document.querySelectorAll("#game-card button");
 const img = document.querySelector(".card-img-top");
+const wrongStudents = [];
 
 //variabler för poängräkning samt avstämning för menyval
 let currentRound = [];
@@ -63,7 +64,12 @@ const handleGuess = (guess, correct) => {
     //lägger till poäng ifall man gissar på rätt student
     if (guess === correct){
         score ++;
-    }
+    } else {
+        wrongStudents.push({
+            student: currentRound[currentIndex], 
+            guess: guess}); //currentround innehåller min utplockade student aka objekt och currentindex för att urskilja kort från kort
+    }; //försöka få ut studenter och gissning i en array som jag kan visa i resultatet sedan
+
     //plussar på indexet så vi kan räkna ner antalet studenter efter menyvalet
     currentIndex ++;
     
@@ -92,7 +98,7 @@ const handleGuess = (guess, correct) => {
         } else {
         showResult(); 
         }
-    },1500)
+    },1500);
 };
 
 // uppdatera resultatssektionen
@@ -123,6 +129,7 @@ const resetGame = () => {
     menu.classList.remove("d-none");
     });
 
+    wrongStudents.map();//plocka de felaktiga studenterna och lägg in i html
 
     //Nollställer poängen och rundan
     currentRound = [];
