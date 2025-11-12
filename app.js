@@ -99,14 +99,8 @@ const handleGuess = (guess, correct) => {
         showResult(); 
         }
     },1500);
-};
 
-// Funktion för att rendera de felaktiga svaren i resultatet
-const renderWrongGuesses = () =>{
-    wrongStudents.map(ws => 
-        console.log(`it was ${ws.student.name}`)
-    );
-}
+};
 
 // uppdatera resultatssektionen
 const showResult = () => {
@@ -118,12 +112,16 @@ const showResult = () => {
     <p class="text-center lead">Do you want to play again?</p>
     <button class="btn btn-outline-dark w-100">Restart</button>`; //visar antalet rätt av möjliga
 
+    // Funktion för att rendera de felaktiga svaren i resultatet
+    wrongStudents.forEach((wrong) => {
+        result.innerHTML += `<p>you guessed ${wrong.guess} but the students name was: ${wrong.student.name}</p>`
+    });
+
     //restart-knapp som kallar på en funktion
     document.querySelector("#result-section button").addEventListener("click", () => {
        resetGame(); 
     });
 
-    renderWrongGuesses();
 };
 
 //funktion för att nollställa alla element
