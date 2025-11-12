@@ -101,6 +101,13 @@ const handleGuess = (guess, correct) => {
     },1500);
 };
 
+// Funktion för att rendera de felaktiga svaren i resultatet
+const renderWrongGuesses = () =>{
+    wrongStudents.map(ws => 
+        console.log(`it was ${ws.student.name}`)
+    );
+}
+
 // uppdatera resultatssektionen
 const showResult = () => {
     result.classList.remove("d-none");
@@ -115,6 +122,8 @@ const showResult = () => {
     document.querySelector("#result-section button").addEventListener("click", () => {
        resetGame(); 
     });
+
+    renderWrongGuesses();
 };
 
 //funktion för att nollställa alla element
@@ -128,8 +137,6 @@ const resetGame = () => {
     gameSection.classList.add("d-none");
     menu.classList.remove("d-none");
     });
-
-    wrongStudents.map();//plocka de felaktiga studenterna och lägg in i html
 
     //Nollställer poängen och rundan
     currentRound = [];
