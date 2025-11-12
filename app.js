@@ -125,9 +125,9 @@ const resetGame = () => {
 
 
     //Nollställer poängen och rundan
-    let currentRound = [];
-    let currentIndex = 0;
-    let score = 0; 
+    currentRound = [];
+    currentIndex = 0;
+    score = 0; 
 }
 
 /* eventlyssnare för menyvalen
