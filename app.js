@@ -118,6 +118,13 @@ const showResult = () => {
         wrongList.innerHTML += `<li>you guessed <em>${show.guess}</em> but the students name was: <strong>${show.student.name}</strong></li>`
     });
 
+    //Ifall man har alla rätt 
+    if (wrongStudents.length === 0){
+        document.querySelector("h4").textContent = "Perfect score, such an A student 🌟";
+    } else {
+        document.querySelector("h4").textContent = "Classmates you didn't know:";
+    }
+
     //restart-knapp som kallar på en funktion
     document.querySelector("#restart-btn").addEventListener("click", () => {
        resetGame(); 
