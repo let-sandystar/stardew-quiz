@@ -5,7 +5,7 @@ const gameSection = document.querySelector("#game-card");
 const result = document.querySelector("#result-section");
 const gameBtns = document.querySelectorAll("#game-card button");
 const img = document.querySelector(".card-img-top");
-const wrongStudents = [];
+let wrongStudents = []; //fick en dumbfounded upplevelse till varför variablerna deklareras let och const så nu är den utbytt så jag kan rensa den
 
 //variabler för poängräkning samt avstämning för menyval
 let currentRound = [];
@@ -106,8 +106,8 @@ const handleGuess = (guess, correct) => {
 const showResult = () => {
     result.classList.remove("d-none");
     result.classList.add("d-block");
-    result.innerHTML = 
-    `<p class = "text-center">You knew ${score} out of ${currentRound.length} students<p>`; //visar antalet rätt av möjliga
+    document.querySelector("#score-text").textContent = 
+    `You knew ${score} out of ${currentRound.length} students`; //visar antalet rätt av möjliga
     gameSection.classList.remove("d-block");
     gameSection.classList.add("d-none");
 
@@ -115,11 +115,11 @@ const showResult = () => {
     const wrongList = document.querySelector("#wrong-guesses");
     wrongList.innerHTML = "";
     wrongStudents.forEach((show) => {
-        list.innerHTML += `<li>you guessed <em>${show.guess}</em> but the students name was: <strong>${show.student.name}</strong></li>`
+        wrongList.innerHTML += `<li>you guessed <em>${show.guess}</em> but the students name was: <strong>${show.student.name}</strong></li>`
     });
 
     //restart-knapp som kallar på en funktion
-    document.querySelector("#result-section button").addEventListener("click", () => {
+    document.querySelector("#restart-btn").addEventListener("click", () => {
        resetGame(); 
     });
 
@@ -127,20 +127,26 @@ const showResult = () => {
 
 //funktion för att nollställa alla element
 const resetGame = () => {
-    result.innerHTML = "";
+    document.querySelector("#score-text").textContent = "";
+    document.querySelector("#wrong-guesses").innerHTML = "";
     img.src = "";
-    gameBtns.forEach(btn => {
-    btn.textContent = "name";
-    btn.className = "btn btn-secondary w-100";
     gameSection.classList.remove("d-block");
     gameSection.classList.add("d-none");
     menu.classList.remove("d-none");
+    result.classList.remove("d-block");
+    result.classList.add("d-none");
+    gameBtns.forEach(btn => {
+    btn.textContent = "name";
+    btn.className = "btn btn-secondary w-100";
     });
 
     //Nollställer poängen och rundan
     currentRound = [];
     currentIndex = 0;
     score = 0; 
+
+    //Nollställa felgissade studenter
+    wrongStudents = [];
 }
 
 /* eventlyssnare för menyvalen
