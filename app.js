@@ -107,14 +107,15 @@ const showResult = () => {
     result.classList.remove("d-none");
     result.classList.add("d-block");
     result.innerHTML = 
-    `<h3 class = "text-center">Result:<h3>
-    <p class = "text-center">You knew ${score} out of ${currentRound.length} students<p>
-    <p class="text-center lead">Do you want to play again?</p>
-    <button class="btn btn-outline-dark w-100">Restart</button>`; //visar antalet rätt av möjliga
+    `<p class = "text-center">You knew ${score} out of ${currentRound.length} students<p>`; //visar antalet rätt av möjliga
+    gameSection.classList.remove("d-block");
+    gameSection.classList.add("d-none");
 
-    // Funktion för att rendera de felaktiga svaren i resultatet
-    wrongStudents.forEach((wrong) => {
-        result.innerHTML += `<p>you guessed ${wrong.guess} but the students name was: ${wrong.student.name}</p>`
+    //Foreach för att bestämma vad som ska ske med varje felaktig gissning
+    const wrongList = document.querySelector("#wrong-guesses");
+    wrongList.innerHTML = "";
+    wrongStudents.forEach((show) => {
+        list.innerHTML += `<li>you guessed <em>${show.guess}</em> but the students name was: <strong>${show.student.name}</strong></li>`
     });
 
     //restart-knapp som kallar på en funktion
