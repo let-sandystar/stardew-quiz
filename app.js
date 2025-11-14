@@ -130,11 +130,11 @@ const showResult = () => {
     const feedback = document.querySelector("#feedback");
     if (previousScore !== null) {
         if (score > previousScore){
-            feedback.textContent = "You earned yourself a better grade ✨"
+            feedback.textContent = `You earned yourself a better grade ✨ current score: ${score} and previous score: ${previousScore}`
         } else if (score < previousScore) {
-            feedback.textContent = "Sorry you've got yourself a minus 😔"
+            feedback.textContent = `Sorry you've got yourself a minus 😔 current score: ${score} and previous score: ${previousScore}`
         } else {
-            feedback.textContent = "You get to keep your grade"
+            feedback.textContent = `You get to keep your grade 😊 current score: ${score} and previous score: ${previousScore}`
         }
     } else {
         feedback.textContent = "Play again to see if you can get a better grade"
