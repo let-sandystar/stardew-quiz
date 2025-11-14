@@ -115,7 +115,7 @@ const showResult = () => {
     const wrongList = document.querySelector("#wrong-guesses");
     wrongList.innerHTML = "";
     wrongStudents.forEach((show) => {
-        wrongList.innerHTML += `<li>you guessed <em>${show.guess}</em> but the students name was: <strong>${show.student.name}</strong></li>`
+        wrongList.innerHTML += `<li class="list-group-item bg-light">you guessed <em>${show.guess}</em> but the students name was: <strong>${show.student.name}</strong></li>`
     });
 
     //Ifall man har alla rätt 
