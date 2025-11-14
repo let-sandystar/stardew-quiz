@@ -11,6 +11,7 @@ let wrongStudents = []; //fick en dumbfounded upplevelse till varför variablern
 let currentRound = [];
 let currentIndex = 0;
 let score = 0; 
+let previousScore = null;
 
 
 //Fisher-yates shufflare jag lånat av Johan
@@ -124,6 +125,22 @@ const showResult = () => {
     } else {
         document.querySelector("h4").textContent = "Classmates you didn't know:";
     }
+
+    //Test av highscore
+    const feedback = document.querySelector("#feedback");
+    if (previousScore !== null) {
+        if (score > previousScore){
+            feedback.textContent = "You earned yourself a better grade ✨"
+        } else if (score < previousScore) {
+            feedback.textContent = "Sorry you've got yourself a minus 😔"
+        } else {
+            feedback.textContent = "You get to keep your grade"
+        }
+    } else {
+        feedback.textContent = "Play again to see if you can get a better grade"
+    }
+
+    previousScore = score; 
 
     //restart-knapp som kallar på en funktion
     document.querySelector("#restart-btn").addEventListener("click", () => {
