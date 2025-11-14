@@ -126,7 +126,7 @@ const showResult = () => {
         document.querySelector("h4").textContent = "Classmates you didn't know:";
     }
 
-    //Test av highscore
+    //Feedback ifall man gjort bättre ifrån sig eller ej samt hur många rätt man haft tidigare att jämföra med senast körda runda
     const feedback = document.querySelector("#feedback");
     if (previousScore !== null) {
         if (score > previousScore){
