@@ -1,3 +1,42 @@
 .wrapper {
     background: linear-gradient(to bottom left, #380155, #8205c6);
 }
+
+#wrong-guesses {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+}
+
+#background {
+    width: 100%;
+    margin-top: 3rem;
+    padding: 1rem;
+    background-color: #f8f9fa;
+}
+
+@media only screen and (max-width: 767px) {
+    #background {
+        width: 500px;
+    }
+}
+
+@media only screen and (min-width: 768px) {
+    #background {
+        width: 700px;
+    }
+}
+
+@media only screen and (min-width: 1200px) {
+    #background {
+        width: 900px;
+    }
+    
+    #wrong-guesses {
+        flex-direction: row;
+    }
+
+    #wrong-guesses li {
+        flex: 1 1;
+    }
+}
