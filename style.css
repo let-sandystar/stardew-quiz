@@ -35,7 +35,7 @@
 
 #result-section img,
 #wrong-guesses img {
-    max-width: 100%;
+    max-width: 70%;
     height: auto;
     display: block;
     margin: 0 auto;
@@ -52,6 +52,19 @@
         width: 700px;
     }
 
+    #wrong-guesses {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 2rem;
+        justify-content: center;
+    }
+
+    #wrong-guesses li {
+        flex: 0 0 calc(25% - 0.25rem);
+        box-sizing: border-box;
+        min-width: 0;
+    }
+
     #result-section img,
     #wrong-guesses img {
     max-width: 500px;
@@ -66,19 +79,6 @@
 @media only screen and (min-width: 1200px) {
     #background {
         width: 900px;
-    }
-    
-    #wrong-guesses {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 2rem;
-        justify-content: center;
-    }
-
-    #wrong-guesses li {
-        flex: 0 0 calc(25% - 0.25rem);
-        box-sizing: border-box;
-        min-width: 0;
     }
 
     #game-img {
