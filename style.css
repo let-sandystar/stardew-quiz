@@ -1,5 +1,6 @@
 .wrapper {
     background: linear-gradient(to bottom left, #380155, #8205c6);
+    min-height: 100vh;
 }
 
 #wrong-guesses {
@@ -13,12 +14,23 @@
     margin-top: 3rem;
     padding: 1rem;
     background-color: #f8f9fa;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    border-radius: 8px;
 }
 
 #menu button {
     width: auto;
     min-width: 100px;
     margin: 0 auto;
+}
+
+#game-img {
+    max-width: 300px;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    border-radius: 8px;
 }
 
 @media only screen and (max-width: 767px) {
