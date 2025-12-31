@@ -4,6 +4,10 @@
   font-style: normal;
 }
 
+html { 
+    font-size: 20px;
+}
+
 body {
     font-family: "VT323", monospace;
 }
@@ -12,6 +16,16 @@ body {
     background: linear-gradient(to bottom left, #380155, #8205c6);
     background-image: url(/assets/images/stardew_valley_background.jpg);
     min-height: 100vh;
+}
+
+.menu-btn {
+    background-color: #7B3F00;
+    color: #f8f9fa;
+}
+
+.menu-btn:hover {
+    background-color: #00B40A;
+    color: #f8f9fa;
 }
 
 #wrong-guesses {
@@ -25,8 +39,10 @@ body {
     margin-top: 3rem;
     padding: 1rem;
     background-color: #f8f9fa;
+    background-image: url(assets/images/sign_bg.png);
     box-shadow: 0 6px 20px rgba(0,0,0,0.3);
     border-radius: 8px;
+    border: 5px solid #7B3F00;
 }
 
 #menu button {
