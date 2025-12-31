@@ -1,5 +1,16 @@
+.vt323-regular {
+  font-family: "VT323", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
+
+body {
+    font-family: "VT323", monospace;
+}
+
 .wrapper {
     background: linear-gradient(to bottom left, #380155, #8205c6);
+    background-image: url(/assets/images/stardew_valley_background.jpg);
     min-height: 100vh;
 }
 

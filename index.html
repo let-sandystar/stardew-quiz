@@ -3,19 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="https://fav.farm/%F0%9F%8E%93">
-    <title>class-quiz</title>
-    <!--Länk till stylesheeten-->
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Stardew Quiz</title>
+    <!--Link to font-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
     <!--Länk till bootstraps css-->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!--Länk till stylesheeten-->
+    <link rel="stylesheet" href="style.css">
 </head>
     <body>
         <main class="wrapper d-flex justify-content-center align-items-start">
             <div id="background" class="bg-light p-4 mt-5 mb-5">
                 <!--Mall för spelstarten-->
                 <section id="menu" class="container mb-2 text-center">
-                    <h1 class="mb-3">🎓 Guess the Student</h1>
+                    <h1 class="mb-3">Guess the Stardew Character</h1>
                     <p class="lead">Choose how many of them you want to guess</p>
                     <div class="d-grid gap-3 mt-4">
                         <button data-amount="5" class="btn btn-md btn-outline-secondary">5 Characters</button>
@@ -26,9 +30,9 @@
 
                 <!--Mall för spelet-->
                 <section id="game-card" class="card border-0 mb-4 bg-light d-none">
-                    <img id="game-img" src="placeholder/anonym.jpg" class="card-img-top" alt="picture of student">
+                    <img id="game-img" src="placeholder/anonym.jpg" class="card-img-top" alt="picture of a Stardew Valley character">
                     <div class="card-body">
-                        <h2 class="card-title text-center">Who dis?</h2>
+                        <h2 class="card-title text-center">Who is this?</h2>
                         <div class="row g-2 justify-content-center">
                             <div class="col-12 col-md-6 col-lg-5">
                                 <button class="btn btn-secondary w-100">Name</button>
@@ -49,12 +53,12 @@
                 <!--Mall för resultat-->
                 <section id="result-section" class="text-center d-none">
                     <h3 class="text-center">Result:</h3>
-                    <p id="score-text" class="text-center">You knew .. students out of .. students</p>
+                    <p id="score-text" class="text-center">You knew .. characters out of .. characters</p>
                     <p id="feedback" style="color: grey; font-weight: bold;">Did you beat your previous score?</p>
-                    <h4 class="text-center">Classmates you didn't know:</h4>
+                    <h4 class="text-center">Characters you didn't know:</h4>
                     <ul id="wrong-guesses" class="list-group mb-2 mt-2">
                         <!--Lista med fel svar + rätt svar-->
-                        <li><img id="result-img" src="placeholder/anonym.jpg" class="card-img-top" alt="wrong student">Lorem ipsum</li>
+                        <li><img id="result-img" src="placeholder/anonym.jpg" class="card-img-top" alt="wrong character">Lorem ipsum</li>
                     </ul>
                     <p class="text-center lead">Do you want to play again?</p>
                     <button id="restart-btn" class="btn btn-outline-dark">Restart</button>
