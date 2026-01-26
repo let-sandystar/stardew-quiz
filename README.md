@@ -1,1 +1,9 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/O0Ahvk44)
+🎮 
+A simple quiz-game built in Javascript
+
+📌 
+This started off as an assignment in a Javascript course at Medieinstitutet Malmö, Swe. I have since changed it's content and theme to my favorite game. I used fisher-yates shuffle method and JSON-format to store the characters images and names. I used bootstrap as template and focused primarily on writing Javascript.
+
+🛠️ 
+Tech Stack:
+HTML, CSS, Bootstrap, Javascript
